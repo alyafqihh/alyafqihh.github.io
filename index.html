@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALYA FAQIHAH | SCST1133 Data Engineering Portfolio</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: {
+              50: '#fdf2f4',
+              100: '#fbe6e9',
+              200: '#f7cfd6',
+              600: '#800f29',
+              800: '#4a0017',
+              900: '#2b000d',
+            },
+            cream: {
+              50: '#ffffff',
+              100: '#fcfaf7',
+              200: '#f4efe6',
+              300: '#eae2d3',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#d4af37',
+              600: '#b48f28',
+            }
+          },
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            script: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fcfaf7; }
+    ::-webkit-scrollbar-thumb { background: #4a0017; border-radius: 4px; }
+
+    .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+    .tab-content.active { display: block; opacity: 1; }
+    
+    .hero-photo-ring {
+      background: linear-gradient(135deg, #d4af37, #4a0017, #ff758c);
+      padding: 5px;
+      border-radius: 50%;
+    }
+    .glass-nav {
+      background: rgba(252, 250, 247, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ---------- Interactive reflection chips ---------- */
+    .refl-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      cursor: pointer; transition: all .2s ease; border: 1px solid transparent;
+    }
+    .refl-btn:hover { transform: translateY(-2px); }
+    .refl.light .refl-btn { background: #fdf2f4; color: #2b000d; border-color: rgba(74,0,23,.15); }
+    .refl.light .refl-btn.on { background: #4a0017; color: #fff; box-shadow: 0 6px 14px rgba(74,0,23,.3); }
+    .refl.dark .refl-btn { background: rgba(128,15,41,.45); color: #fcfaf7; border-color: rgba(251,191,36,.25); }
+    .refl.dark .refl-btn.on { background: #fbbf24; color: #2b000d; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+    .refl-panel { animation: reflIn .35s ease; }
+    @keyframes reflIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Poster hover ---------- */
+    .poster-card { transition: transform .35s ease, box-shadow .35s ease; cursor: zoom-in; }
+    .poster-card:hover { transform: rotate(-1.2deg) scale(1.025); box-shadow: 0 25px 45px rgba(74,0,23,.28); }
+    .poster-card:hover .poster-badge { transform: translateY(0); opacity: 1; }
+    .poster-badge { transform: translateY(8px); opacity: .95; transition: all .3s ease; }
+
+    /* ---------- Video play button ---------- */
+    .play-btn { transition: transform .25s ease; }
+    .video-thumb:hover .play-btn { transform: scale(1.12); }
+    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.6); } 100% { box-shadow: 0 0 0 22px rgba(251,191,36,0); } }
+    .play-btn { animation: pulseRing 1.8s infinite; }
+  </style>
+</head>
+<body class="bg-cream-100 text-slate-800 font-sans selection:bg-wine-800 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-wine-800/10 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand & UTM Logo Container -->
+      <div class="flex items-center gap-3">
+        <!-- OFFICIAL UTM FACULTY OF COMPUTING LOGO DISPLAY -->
+        <img 
+          src="images/utm-fc-logo.png" 
+          alt="UTM Faculty of Computing Official Logo" 
+          onerror="this.onerror=null; this.src='https://placehold.co/160x50/4a0017/ffffff?text=UTM+FC+Logo';" 
+          class="h-10 w-auto object-contain shrink-0"
+        >
+        <div class="hidden sm:block border-l border-wine-800/20 pl-3">
+          <span class="font-anton text-xl tracking-wide text-wine-900 block leading-none">ALYA FAQIHAH</span>
+          <span class="text-[10px] font-semibold text-wine-600 tracking-wider uppercase">SCST1133 E-Portfolio</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-wine-900/5 p-1.5 rounded-2xl border border-wine-900/10 text-xs font-bold">
+        <button onclick="switchTab('home')" id="tab-btn-home" class="tab-btn active px-3 sm:px-4 py-2 rounded-xl transition-all bg-wine-800 text-white shadow-md">
+          PROFILE
+        </button>
+        <button onclick="switchTab('journey')" id="tab-btn-journey" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-wine-900 hover:bg-wine-800/10">
+          JOURNEY
+        </button>
+        <button onclick="switchTab('works')" id="tab-btn-works" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-wine-900 hover:bg-wine-800/10">
+          ARTIFACTS
+        </button>
+        <button onclick="switchTab('summary')" id="tab-btn-summary" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-wine-900 hover:bg-wine-800/10">
+          SUMMARY & CREDITS
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow w-full">
+
+    <!-- =================================================================== -->
+    <!-- HOME AND PROFESSIONAL PROFILE -->
+    <!-- =================================================================== -->
+    <section id="home" class="tab-content active space-y-10">
+      
+      <!-- HERO BANNER SECTION -->
+      <div class="relative bg-gradient-to-br from-cream-50 via-wine-50/50 to-cream-200 rounded-3xl p-6 sm:p-10 border border-wine-800/15 shadow-xl overflow-hidden">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <!-- Left Column: Ecosystem & University Info -->
+          <div class="md:col-span-4 flex flex-col justify-between space-y-6 text-center md:text-left order-2 md:order-1">
+            <div class="inline-flex items-center gap-2 self-center md:self-start bg-wine-800/10 text-wine-900 px-3 py-1.5 rounded-full border border-wine-800/20 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-wine-600 animate-ping"></span>
+              SCST1133 Ecosystem
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xs uppercase font-extrabold tracking-widest text-wine-800/60">Academic Institution</h3>
+              <div class="flex items-center justify-center md:justify-start gap-3 bg-white/80 backdrop-blur-sm p-3.5 rounded-2xl border border-wine-800/10 shadow-sm">
+                <div class="text-left">
+                  <h4 class="font-bold text-wine-900 text-sm leading-tight">Faculty of Computing</h4>
+                  <p class="text-xs text-slate-600">Universiti Teknologi Malaysia (UTM)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="bg-white/90 p-3 rounded-2xl border border-wine-800/10 text-center shadow-sm">
+                <span class="block font-anton text-xl text-wine-800">UTM</span>
+                <span class="text-[10px] font-bold text-slate-500 uppercase">Degree</span>
+              </div>
+              <div class="bg-white/90 p-3 rounded-2xl border border-wine-800/10 text-center shadow-sm">
+                <span class="block font-anton text-xl text-wine-800">SCSTH</span>
+                <span class="text-[10px] font-bold text-slate-500 uppercase">Programme</span>
+              </div>
+              <div class="bg-white/90 p-3 rounded-2xl border border-wine-800/10 text-center shadow-sm">
+                <span class="block font-anton text-xl text-wine-800">2026</span>
+                <span class="text-[10px] font-bold text-slate-500 uppercase">Batch</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column: Profile Image & Headline -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center order-1 md:order-2 space-y-4">
+            <h1 class="font-anton text-4xl sm:text-5xl lg:text-6xl text-wine-900 tracking-tight text-center leading-none">
+              DATA ENGINEER
+            </h1>
+
+            <div class="relative group my-2">
+              <div class="relative hero-photo-ring shadow-2xl transition duration-500 group-hover:scale-105">
+                <img 
+                  src="images/profile-placeholder.jpg" 
+                  alt="Alya Faqihah Portrait" 
+                  onerror="this.onerror=null; this.src='https://placehold.co/240x240/4a0017/ffffff?text=Alya+Faqihah';" 
+                  class="w-44 h-44 sm:w-52 sm:h-52 rounded-full object-cover border-4 border-white shadow-inner bg-wine-900"
+                >
+              </div>
+              <div class="absolute -bottom-3 right-0 bg-wine-900 text-gold-400 font-script text-2xl px-4 py-1 rounded-full shadow-lg border-2 border-gold-500/50 -rotate-6">
+                Portfolio ♡
+              </div>
+            </div>
+
+            <p class="text-xs font-bold text-wine-800/70 tracking-widest uppercase">Alya Faqihah | Computing Student</p>
+          </div>
+
+<!-- BIO & LINKS PORTION IN PROFILE -->
+          <div class="md:col-span-4 flex flex-col justify-between space-y-4 order-3">
+            <div class="bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-wine-800/10 shadow-sm space-y-3">
+              <h3 class="text-xs uppercase font-extrabold tracking-widest text-wine-800">Professional Summary</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-medium">
+                Dedicated Computer Science student specializing in Data Engineering at UTM. Over 3 years in computing, I have developed a strong passion for analytical problem-solving across Java, Python, C++, SQL, database systems, UI/UX design, and micro-soldering prototyping. Driven by self-discipline and lifelong learning to build efficient end-to-end data systems.
+              </p>
+            </div>
+            
+            <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
+              <a href="https://github.com/alyafqihh" target="_blank" class="flex items-center gap-2 bg-wine-900 hover:bg-wine-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md">
+                <i class="fa-brands fa-github text-gold-400"></i> GitHub Profile
+              </a>
+              <a href="https://www.linkedin.com/in/alyafqihh" target="_blank" class="flex items-center gap-2 bg-wine-900 hover:bg-wine-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md">
+                <i class="fa-brands fa-linkedin text-gold-400"></i> LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- PROFILE BACKGROUND & ACADEMIC HISTORY -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="bg-gradient-to-br from-wine-900 via-wine-800 to-wine-900 text-white rounded-3xl p-7 sm:p-8 border border-wine-600/30 shadow-xl flex flex-col justify-between">
+          <div>
+            <span class="text-gold-400 tracking-widest text-xs font-mono font-bold">/// CORE SKILLS & TECHNICAL PROFILE</span>
+            <h2 class="font-anton text-3xl sm:text-4xl tracking-wide text-cream-100 mt-2 mb-4">
+              TECHNICAL COMPETENCIES
+            </h2>
+
+            <p class="text-cream-200 text-sm leading-relaxed mb-6 font-light">
+              Equipped with foundations in data warehousing, relational schema modeling, software engineering, and UI design thinking.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">Technical Skills & Tools</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-wine-700/60 text-cream-100 text-xs font-semibold px-3 py-1 rounded-xl border border-wine-500/30">Python & BeautifulSoup</span>
+                  <span class="bg-wine-700/60 text-cream-100 text-xs font-semibold px-3 py-1 rounded-xl border border-wine-500/30">SQL & Relational DBs</span>
+                  <span class="bg-wine-700/60 text-cream-100 text-xs font-semibold px-3 py-1 rounded-xl border border-wine-500/30">C++ Programming</span>
+                  <span class="bg-wine-700/60 text-cream-100 text-xs font-semibold px-3 py-1 rounded-xl border border-wine-500/30">Figma UI/UX Prototyping</span>
+                  <span class="bg-wine-700/60 text-cream-100 text-xs font-semibold px-3 py-1 rounded-xl border border-wine-500/30">ETL Pipeline Modeling</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-wine-800/15 shadow-xl space-y-4">
+          <span class="text-wine-800 tracking-widest text-xs font-mono font-bold">/// ACADEMIC TIMELINE</span>
+          <h2 class="font-anton text-3xl sm:text-4xl text-wine-900 tracking-wide">
+            EDUCATION & BACKGROUND
+          </h2>
+
+          <div class="space-y-3">
+            <div class="p-3.5 bg-cream-50 rounded-2xl border border-wine-800/10">
+              <div class="flex justify-between items-center text-xs font-bold text-wine-900">
+                <span>Universiti Teknologi Malaysia (UTM)</span>
+                <span class="bg-wine-800 text-white px-2 py-0.5 rounded-full text-[10px]">CURRENT</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Bachelor of Computer Science (Data Engineering)</p>
+            </div>
+
+            <div class="p-3.5 bg-cream-50 rounded-2xl border border-wine-800/10">
+              <div class="flex justify-between items-center text-xs font-bold text-wine-900">
+                <span>Kolej Matrikulasi Johor (KMJ)</span>
+                <span class="text-slate-500 text-[11px]">2025 – 2026</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Module Computer Science (JSK Student)</p>
+            </div>
+
+            <div class="p-3.5 bg-cream-50 rounded-2xl border border-wine-800/10">
+              <div class="flex justify-between items-center text-xs font-bold text-wine-900">
+                <span>SMK Seri Gading</span>
+                <span class="text-slate-500 text-[11px]">2021 – 2025</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Sijil Pelajaran Malaysia (SPM)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LEARNING JOURNEY -->
+    <!-- =================================================================== -->
+    <section id="journey" class="tab-content space-y-8">
+      
+      <div class="bg-gradient-to-br from-wine-900 via-wine-800 to-wine-900 text-white rounded-3xl p-8 sm:p-12 border border-wine-600/30 shadow-2xl space-y-8">
+        
+        <div class="max-w-3xl space-y-3">
+          <span class="text-gold-400 tracking-widest text-xs font-mono font-bold">/// SCST1133 COURSE ROADMAP</span>
+          <h2 class="font-anton text-4xl sm:text-5xl tracking-wide text-cream-100">
+            SCST1133 LEARNING JOURNEY
+          </h2>
+          <p class="text-cream-200 text-base font-light leading-relaxed">
+            Organized around SCST1133 course themes, mapping connections across technical foundations, tools, data landscape, industry practices, lifecycle operations, governance, ethics, and emerging domains.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="bg-wine-950/60 p-6 rounded-2xl border border-wine-700/50 space-y-3">
+            <span class="font-anton text-3xl text-gold-400">01</span>
+            <h3 class="font-bold text-cream-100 text-xl">FOUNDATIONS & DATA LANDSCAPE</h3>
+            <p class="text-cream-200 text-sm leading-relaxed font-light">
+              Explored basic information technology concepts, systems thinking, relational storage models, data warehousing, and structured vs unstructured data ecosystems.
+            </p>
+          </div>
+
+          <div class="bg-wine-950/60 p-6 rounded-2xl border border-wine-700/50 space-y-3">
+            <span class="font-anton text-3xl text-gold-400">02</span>
+            <h3 class="font-bold text-cream-100 text-xl">TOOLS & INFRASTRUCTURE</h3>
+            <p class="text-cream-200 text-sm leading-relaxed font-light">
+              Applied hands-on tools including Figma for design prototyping, Python (BeautifulSoup) for automated web extraction, SQL for database management, and Git/GitHub Pages for version deployment.
+            </p>
+          </div>
+
+          <div class="bg-wine-950/60 p-6 rounded-2xl border border-wine-700/50 space-y-3">
+            <span class="font-anton text-3xl text-gold-400">03</span>
+            <h3 class="font-bold text-cream-100 text-xl">DATA LIFECYCLE & ACQUISITION</h3>
+            <p class="text-cream-200 text-sm leading-relaxed font-light">
+              Constructed end-to-end data engineering lifecycles—spanning ingestion, storage, transformation, validation, and analytics reporting.
+            </p>
+          </div>
+
+          <div class="bg-wine-950/60 p-6 rounded-2xl border border-wine-700/50 space-y-3">
+            <span class="font-anton text-3xl text-gold-400">04</span>
+            <h3 class="font-bold text-cream-100 text-xl">GOVERNANCE, ETHICS & INDUSTRY</h3>
+            <p class="text-cream-200 text-sm leading-relaxed font-light">
+              Evaluated data privacy principles (PDPA/GDPR), ethical responsibilities in AI-assisted development, and real-world industrial roles via site visits and expert talks.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SELECTED WORK, EVIDENCE & REFLECTION ON ARTIFACTS -->
+    <!-- =================================================================== -->
+    <section id="works" class="tab-content space-y-10">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-wine-800/15 pb-6 gap-4">
+        <div>
+          <span class="text-wine-800 tracking-widest text-xs font-mono font-bold">/// COURSE EVIDENCE & REFLECTIONS</span>
+          <h2 class="font-anton text-4xl sm:text-5xl text-wine-900 tracking-wide mt-1">
+            SELECTED ARTIFACTS & EVALUATION
+          </h2>
+        </div>
+        <p class="text-xs text-slate-600 max-w-xs sm:text-right">
+          Every artifact connects directly to Course Learning Outcomes (CLO1, CLO2, CLO3) and structured reflections.
+        </p>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- ARTIFACT 1: ASSIGNMENT 1 - TALK 1 CREATIVE THINKING (CLO1)       -->
+      <!-- =============================================================== -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 border border-wine-800/15 shadow-xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-wine-800"></span>
+            <h3 class="font-anton text-2xl text-wine-900 tracking-wide">ASSIGNMENT 1 · TALK 1: CREATIVE THINKING</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-wine-900 bg-gold-400 px-3 py-1 rounded-full">5%</span>
+            <span class="text-xs font-bold text-white bg-wine-800 px-3 py-1 rounded-full">CLO1 ALIGNED</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- Left: clickable poster -->
+          <div class="lg:col-span-5 space-y-4">
+            <button type="button" onclick="openPoster()" class="poster-card relative block w-full rounded-2xl overflow-hidden border-2 border-wine-800/15 bg-cream-50 shadow-lg text-left" aria-label="Open the group report poster">
+              <!-- Save a screenshot of the poster as images/poster-preview.png -->
+              <img src="images/poster-preview.png" alt="Group report poster: Creative Thinking, Dr Zahari Othman" onerror="this.onerror=null; this.src='https://placehold.co/700x500/4a0017/fbbf24?text=Creative+Thinking+Poster';" class="w-full h-auto object-cover block">
+              <span class="poster-badge absolute bottom-3 left-3 right-3 flex items-center justify-center gap-2 bg-wine-900/90 text-gold-400 text-xs font-bold py-2 rounded-xl backdrop-blur-sm">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Click to read the full report
+              </span>
+            </button>
+
+            <div class="relative bg-gold-400/15 border border-gold-500/40 rounded-2xl px-4 py-3">
+              <span class="absolute -top-3 left-4 bg-wine-900 text-gold-400 font-script text-lg px-3 rounded-full -rotate-2">Fun fact</span>
+              <p class="text-xs text-wine-900 leading-relaxed pt-1">
+                <strong>Metacognition</strong> is simply <em>thinking about your own thinking</em>. It tells you whether the way you're studying (or coding!) is actually working.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[11px] font-bold bg-wine-50 text-wine-900 border border-wine-800/15 px-2.5 py-1 rounded-full">#Metacognition</span>
+              <span class="text-[11px] font-bold bg-wine-50 text-wine-900 border border-wine-800/15 px-2.5 py-1 rounded-full">#CreativeThinking</span>
+              <span class="text-[11px] font-bold bg-wine-50 text-wine-900 border border-wine-800/15 px-2.5 py-1 rounded-full">#HOTS</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openPoster()" class="bg-wine-900 hover:bg-wine-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+                <i class="fa-solid fa-file-pdf text-gold-400"></i> View Report (PDF)
+              </button>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7531865592920952832/" target="_blank" rel="noopener" class="bg-white border border-wine-800/20 text-wine-900 hover:bg-wine-50 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+                <i class="fa-brands fa-linkedin text-wine-800"></i> My LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: interactive reflection -->
+          <div class="lg:col-span-7 space-y-4 border-t lg:border-t-0 lg:border-l border-slate-100 lg:pl-6 pt-4 lg:pt-0">
+            <div>
+              <span class="font-script text-2xl text-wine-600">My reflection</span>
+              <p class="text-[11px] text-slate-500">Tap a topic to read each part.</p>
+            </div>
+
+            <div class="refl light space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="refl-btn on" data-i="0"><i class="fa-solid fa-flag"></i> Contribution</button>
+                <button type="button" class="refl-btn" data-i="1"><i class="fa-solid fa-lightbulb"></i> Learning</button>
+                <button type="button" class="refl-btn" data-i="2"><i class="fa-solid fa-mountain"></i> Challenge</button>
+                <button type="button" class="refl-btn" data-i="3"><i class="fa-solid fa-bullseye"></i> CLO Evidence</button>
+                <button type="button" class="refl-btn" data-i="4"><i class="fa-solid fa-forward"></i> Next Step</button>
+              </div>
+
+              <div class="bg-cream-100 border border-wine-800/10 rounded-2xl p-4 min-h-[150px] text-sm text-slate-700 leading-relaxed">
+                <p class="refl-panel"><strong class="text-wine-900">Contribution & Purpose.</strong> With my group (S04-G2), I helped put together an academic report on Dr Zahari Othman's talk on creative thinking, designed as a poster. My own section explained the four types of thinking (critical, creative, mathematical and scientific), I took some of the photos of the talk, and I wrote my personal reflection on how I will study from here. I also shared the main lessons on LinkedIn so they reached beyond the classroom.</p>
+                <p class="refl-panel hidden"><strong class="text-wine-900">Learning & Application.</strong> Writing about the four types of thinking showed me that good thinking is not about being fast. Critical thinking needs healthy doubt, mathematical thinking is about spotting patterns instead of memorising steps, and scientific thinking protects us from believing everything we read. Our group tied these to data engineering through metacognition, problem solving and decision making, such as reviewing your own code or choosing the right tool for a project.</p>
+                <p class="refl-panel hidden"><strong class="text-wine-900">Challenge & Decision.</strong> The hardest part was making each type of thinking clear in only a few short paragraphs, and backing it up with proper sources (Lai, 2011; Fasko, 2006; Stacey, 2006; Schmaltz et al., 2017). I decided to keep every definition plain and add one honest takeaway for myself: I need to rely less on AI for quick answers and spend more time working things out on my own.</p>
+                <p class="refl-panel hidden"><strong class="text-wine-900">CLO Evidence (CLO1).</strong> This work shows I can explain key ideas such as metacognition, HOTS and the four types of thinking in my own words, cite academic sources for them, and link them to real situations in computer science and data engineering.</p>
+                <p class="refl-panel hidden"><strong class="text-wine-900">Next Improvement.</strong> Over the next three years I will use AI to support my learning, not replace my thinking: explore first, take my time to build original solutions, and review my own code before I submit it. For the next report, I would add a concrete data pipeline example so the ideas feel even more practical.</p>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 border-t border-slate-100 pt-3">
+              <strong class="text-wine-900">Source credits:</strong> Talk by Dr Zahari Othman (Universiti Malaya), 3 November 2026. Report by Group S04-G2: Alya Faqihah, Adam Nur Haqim Abdul Mutalib, Beh Yi Chen and Nurul Aliyyah Maisarah binti Zainudin.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =============================================================== -->
+      <!-- ARTIFACT 2: VIDEO - DATA ENGINEERING LIFECYCLE (CLO2)            -->
+      <!-- =============================================================== -->
+      <article class="bg-gradient-to-br from-wine-900 via-wine-800 to-wine-900 text-white rounded-3xl p-6 sm:p-8 border border-wine-600/30 shadow-xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-wine-700/50 pb-4 gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-gold-400"></span>
+            <h3 class="font-anton text-2xl text-cream-100 tracking-wide">VIDEO: DATA ENGINEERING LIFECYCLE</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-cream-100 bg-wine-600 px-3 py-1 rounded-full">8%</span>
+            <span class="text-xs font-bold text-wine-900 bg-gold-400 px-3 py-1 rounded-full">CLO2 ALIGNED</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- Left: click-to-play video -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="videoBox" class="video-thumb relative aspect-video rounded-2xl overflow-hidden border-2 border-gold-500/40 bg-wine-950 shadow-2xl cursor-pointer" onclick="playVideo()">
+              <img src="https://img.youtube.com/vi/cTn8fXS4wlc/hqdefault.jpg" alt="Data Engineering Lifecycle video thumbnail" class="w-full h-full object-cover opacity-90">
+              <div class="absolute inset-0 bg-gradient-to-t from-wine-900/80 via-transparent to-transparent"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="play-btn w-16 h-16 rounded-full bg-gold-400 text-wine-900 flex items-center justify-center text-2xl shadow-xl">
+                  <i class="fa-solid fa-play ml-1"></i>
+                </span>
+              </div>
+              <span class="absolute bottom-3 left-3 text-[11px] font-bold bg-wine-900/85 text-gold-400 px-2.5 py-1 rounded-full">
+                <i class="fa-solid fa-clock"></i> Up to 5 min · 1 case study
+              </span>
+            </div>
+
+            <div class="relative bg-wine-950/60 border border-gold-500/30 rounded-2xl px-4 py-3">
+              <span class="absolute -top-3 left-4 bg-gold-400 text-wine-900 font-script text-lg px-3 rounded-full rotate-2">The big picture</span>
+              <p class="text-xs text-cream-200 leading-relaxed pt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span class="font-bold text-gold-400">Ingestion</span><i class="fa-solid fa-arrow-right text-[9px] text-gold-500"></i>
+                <span class="font-bold text-gold-400">Storage</span><i class="fa-solid fa-arrow-right text-[9px] text-gold-500"></i>
+                <span class="font-bold text-gold-400">Transformation</span><i class="fa-solid fa-arrow-right text-[9px] text-gold-500"></i>
+                <span class="font-bold text-gold-400">Validation</span><i class="fa-solid fa-arrow-right text-[9px] text-gold-500"></i>
+                <span class="font-bold text-gold-400">Analytics</span>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <a href="https://youtu.be/cTn8fXS4wlc" target="_blank" rel="noopener" class="bg-gold-500 hover:bg-gold-400 text-wine-900 px-3 py-1.5 rounded-xl text-xs font-bold transition-all">
+                <i class="fa-brands fa-youtube"></i> Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: interactive reflection -->
+          <div class="lg:col-span-7 space-y-4 border-t lg:border-t-0 lg:border-l border-wine-700/50 lg:pl-6 pt-4 lg:pt-0">
+            <div>
+              <span class="font-script text-2xl text-gold-400">My reflection</span>
+              <p class="text-[11px] text-cream-300">Tap a topic to read each part.</p>
+            </div>
+
+            <div class="refl dark space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="refl-btn on" data-i="0"><i class="fa-solid fa-flag"></i> Contribution</button>
+                <button type="button" class="refl-btn" data-i="1"><i class="fa-solid fa-lightbulb"></i> Learning</button>
+                <button type="button" class="refl-btn" data-i="2"><i class="fa-solid fa-mountain"></i> Challenge</button>
+                <button type="button" class="refl-btn" data-i="3"><i class="fa-solid fa-bullseye"></i> CLO Evidence</button>
+                <button type="button" class="refl-btn" data-i="4"><i class="fa-solid fa-forward"></i> Next Step</button>
+              </div>
+
+              <!-- EDIT: tweak these five paragraphs so they match your exact part in the video and your case study -->
+              <div class="bg-wine-950/60 border border-wine-700/50 rounded-2xl p-4 min-h-[150px] text-sm text-cream-200 leading-relaxed">
+                <p class="refl-panel"><strong class="text-gold-400">Contribution & Purpose.</strong> With my group, I helped create a video of up to five minutes that explains the data engineering lifecycle through one case study. The purpose was to show how data moves through each stage, from ingestion to analytics, in a way that a beginner could follow.</p>
+                <p class="refl-panel hidden"><strong class="text-gold-400">Learning & Application.</strong> Putting the video together helped me see the lifecycle as one connected flow instead of separate topics. Ingestion, storage, transformation, validation and analytics each depend on the stage before, so a decision made early affects everything after it.</p>
+                <p class="refl-panel hidden"><strong class="text-gold-400">Challenge & Decision.</strong> With only five minutes, the biggest challenge was deciding what to leave out. We chose to stay with a single case study and a clear storyline instead of covering every tool, so the explanation stayed focused and easy to follow.</p>
+                <p class="refl-panel hidden"><strong class="text-gold-400">CLO Evidence (CLO2).</strong> This video shows I understand how an end-to-end data pipeline is put together, and that I can explain the purpose of each stage and how the stages connect through a real case.</p>
+                <p class="refl-panel hidden"><strong class="text-gold-400">Next Improvement.</strong> If I redid the video, I would add a short demo of a small pipeline running, so viewers can see the data move through each stage instead of only hearing about it.</p>
+              </div>
+            </div>
+
+            <!-- EDIT: add music / image credits here if your video uses any -->
+            <p class="text-[11px] text-cream-300 border-t border-wine-700/50 pt-3">
+              <strong class="text-gold-400">Source credits:</strong> Video created by Group S04-G2 for SCST1133 Data Engineering Ecosystem.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COURSE SUMMARY & SOURCES / ACKNOWLEDGEMENTS -->
+    <!-- =================================================================== -->
+    <section id="summary" class="tab-content space-y-10">
+      
+      <!-- COURSE LEARNING SUMMARY -->
+      <div class="bg-white rounded-3xl p-7 sm:p-10 border border-wine-800/15 shadow-xl space-y-6">
+        <span class="text-wine-800 tracking-widest text-xs font-mono font-bold">/// OVERALL RETROSPECTIVE</span>
+        <h2 class="font-anton text-3xl sm:text-4xl text-wine-900 tracking-wide">
+          COURSE LEARNING SUMMARY
+        </h2>
+
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <p>
+            <strong>Knowledge & Skills Gained:</strong> SCST1133 provided a comprehensive foundation across the data engineering spectrum—spanning web data acquisition, data modeling, relational storage design, UI/UX prototyping, and system architecture principles.
+          </p>
+          <p>
+            <strong>Mindset & Understanding Shift:</strong> Prior to this course, I viewed data handling primarily through basic scripts. SCST1133 transformed my understanding, highlighting that data engineering requires robust systems thinking—balancing data quality, security, governance, and continuous lifecycle operations.
+          </p>
+          <p>
+            <strong>Areas for Further Development:</strong> Moving forward, I aim to deepen my expertise in cloud-native data pipelines (AWS/GCP), containerization using Docker, distributed processing with Apache Spark, and advanced SQL database optimization.
+          </p>
+        </div>
+      </div>
+
+      <!-- SOURCES AND ACKNOWLEDGEMENTS -->
+      <div class="bg-gradient-to-br from-wine-900 via-wine-800 to-wine-900 text-white rounded-3xl p-7 sm:p-10 border border-wine-600/30 shadow-2xl space-y-6">
+        <span class="text-gold-400 tracking-widest text-xs font-mono font-bold">/// CITATIONS & ACADEMIC INTEGRITY</span>
+        <h2 class="font-anton text-3xl sm:text-4xl text-cream-100 tracking-wide">
+          SOURCES & ACKNOWLEDGEMENTS
+        </h2>
+
+        <div class="space-y-4 text-xs text-cream-200 leading-relaxed">
+          <div class="bg-wine-950/60 p-4 rounded-xl border border-wine-700/50 space-y-2">
+            <h4 class="font-bold text-gold-400 text-sm">Credits & Third-Party Assets</h4>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>Logos & Branding:</strong> Official UTM Faculty of Computing Logo used per guidelines without alteration.</li>
+              <li><strong>UI Design Systems:</strong> Tailwind CSS library and FontAwesome Icon suite.</li>
+              <li><strong>Data Sources:</strong> Web scraping datasets derived from public web listings strictly for educational practice.</li>
+            </ul>
+          </div>
+
+          <div class="bg-wine-950/60 p-4 rounded-xl border border-wine-700/50 space-y-2">
+            <h4 class="font-bold text-gold-400 text-sm">Digital & AI Tool Disclosure</h4>
+            <p>
+              In accordance with course guidelines, digital and AI tools were used to support development as follows:
+            </p>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>ChatGPT / Gemini:</strong> Utilized for structuring section frameworks, validating HTML layout semantics, and assisting in code debugging.</li>
+              <li><strong>GitHub Copilot:</strong> Used during data acquisition coding to suggest syntax for regular expressions and string cleaning routines.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-wine-900 text-cream-200 border-t border-wine-800 py-8 text-center text-xs space-y-2 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-anton text-lg text-gold-400">ALYA FAQIHAH</span>
+        <span class="text-wine-400">|</span>
+        <span class="text-xs">UTM CS (Data Engineering)</span>
+      </div>
+      <p class="text-cream-300">
+        © 2026 ALYA FAQIHAH | UTM FACULTY OF COMPUTING | SCST1133 E-PORTFOLIO
+      </p>
+    </div>
+  </footer>
+
+  <!-- POSTER / REPORT VIEWER (opens when the poster is clicked) -->
+  <div id="posterModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-wine-900/85 backdrop-blur-sm p-3 sm:p-6" onclick="if(event.target===this) closePoster()">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden border-2 border-gold-500/50">
+      <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-wine-800/10 bg-cream-100">
+        <div class="min-w-0">
+          <p class="font-anton text-lg text-wine-900 tracking-wide leading-none truncate">GROUP REPORT · CREATIVE THINKING</p>
+          <p class="text-[11px] text-slate-500 mt-1 truncate">Talk by Dr Zahari Othman · Group S04-G2</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="posterNewTab" href="#" target="_blank" rel="noopener" class="hidden sm:inline-block bg-wine-900 hover:bg-wine-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            Open in new tab <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-gold-400"></i>
+          </a>
+          <button type="button" onclick="closePoster()" class="w-9 h-9 rounded-full bg-wine-50 hover:bg-wine-100 text-wine-900 font-bold" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <iframe id="posterFrame" title="Group report PDF" class="flex-1 w-full bg-cream-200" src="about:blank"></iframe>
+      <p class="text-[11px] text-center text-slate-500 py-2 bg-cream-100 border-t border-wine-800/10">
+        PDF not showing on your phone? Use <a id="posterNewTab2" href="#" target="_blank" rel="noopener" class="font-bold text-wine-800 underline">Open in new tab</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    /* ---------- Tab switcher ---------- */
+    function switchTab(tabId) {
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-wine-800', 'text-white', 'shadow-md');
+        btn.classList.add('text-wine-900', 'hover:bg-wine-800/10');
+      });
+
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-wine-900', 'hover:bg-wine-800/10');
+        activeBtn.classList.add('bg-wine-800', 'text-white', 'shadow-md');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- Interactive reflection chips ---------- */
+    document.querySelectorAll('.refl').forEach(function (box) {
+      const btns = box.querySelectorAll('.refl-btn');
+      const panels = box.querySelectorAll('.refl-panel');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(x => x.classList.remove('on'));
+          panels.forEach(p => p.classList.add('hidden'));
+          b.classList.add('on');
+          panels[b.dataset.i].classList.remove('hidden');
+        });
+      });
+    });
+
+    /* ---------- Poster / report PDF viewer ---------- */
+    // jsDelivr serves the PDF from GitHub as a real PDF file, so only the slides show (no GitHub page).
+    const POSTER_PDF = 'https://cdn.jsdelivr.net/gh/alyafqihh/alyafqihh.github.io@28ce170ebdcf82065cdc25bd992e7cf2492ac81b/artifact/Assignmnet%201%20Ofiicial%20Report.pdf';
+
+    function openPoster() {
+      const modal = document.getElementById('posterModal');
+      document.getElementById('posterFrame').src = POSTER_PDF + '#view=FitH&navpanes=0';
+      document.getElementById('posterNewTab').href = POSTER_PDF;
+      document.getElementById('posterNewTab2').href = POSTER_PDF;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePoster() {
+      const modal = document.getElementById('posterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('posterFrame').src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePoster();
+    });
+
+    /* ---------- YouTube click-to-play ---------- */
+    function playVideo() {
+      const box = document.getElementById('videoBox');
+      box.onclick = null;
+      box.classList.remove('cursor-pointer');
+      box.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/cTn8fXS4wlc?autoplay=1&rel=0" title="Data Engineering Lifecycle video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+  </script>
+</body>
+</html>
